@@ -1,4 +1,4 @@
-From 4c1d41ddf8eddf7702d20a78ae1c233f81d3e632 Mon Sep 17 00:00:00 2001
+From b2254decb93f1886205978220ad05802c54f5418 Mon Sep 17 00:00:00 2001
 From: Insanity <emanuele.bonaventura@skylabs.it>
 Date: Mon, 28 Sep 2026 12:58:30 +0200
 Subject: [PATCH 2/2] feat(update): check updates against the
@@ -14,14 +14,14 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  2 files changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/app/src/main/java/com/wmods/wppenhacer/UpdateChecker.kt b/app/src/main/java/com/wmods/wppenhacer/UpdateChecker.kt
-index be56d6b9..80a4fdf0 100644
+index db4b7f31..80a4fdf0 100644
 --- a/app/src/main/java/com/wmods/wppenhacer/UpdateChecker.kt
 +++ b/app/src/main/java/com/wmods/wppenhacer/UpdateChecker.kt
 @@ -16,8 +16,9 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
  
      companion object {
          private const val LATEST_RELEASE_API =
--            "https://api.github.com/repos/Dev4Mod/WaEnhancer/releases/latest"
+-            "https://api.github.com/repos/Waenhancer-Dev/WaEnhancer/releases/latest"
 -        private const val TELEGRAM_UPDATE_URL = "https://t.me/waenhancher"
 +            "https://api.github.com/repos/emanuelebonaventura/waenhancer-material/releases/latest"
 +        private const val TELEGRAM_UPDATE_URL =
@@ -30,10 +30,10 @@ index be56d6b9..80a4fdf0 100644
          private val httpClient: OkHttpClient by lazy {
              OkHttpClient.Builder()
 diff --git a/app/src/main/java/com/wmods/wppenhacer/ui/fragments/HomeFragment.kt b/app/src/main/java/com/wmods/wppenhacer/ui/fragments/HomeFragment.kt
-index 76ea2a78..602e5b63 100644
+index 0745f73a..e116c3a0 100644
 --- a/app/src/main/java/com/wmods/wppenhacer/ui/fragments/HomeFragment.kt
 +++ b/app/src/main/java/com/wmods/wppenhacer/ui/fragments/HomeFragment.kt
-@@ -124,7 +124,7 @@ class HomeFragment : BaseFragment() {
+@@ -126,7 +126,7 @@ class HomeFragment : BaseFragment() {
  
          binding.updateCard.setOnClickListener { view ->
              animateClick(view)
@@ -42,11 +42,11 @@ index 76ea2a78..602e5b63 100644
          }
  
          binding.diagBtn.setOnClickListener { view ->
-@@ -514,7 +514,7 @@ class HomeFragment : BaseFragment() {
+@@ -517,7 +517,7 @@ class HomeFragment : BaseFragment() {
                      .build()
  
                  val request = Request.Builder()
--                    .url("https://api.github.com/repos/Dev4Mod/WaEnhancer/releases/latest")
+-                    .url("https://api.github.com/repos/Waenhancer-Dev/WaEnhancer/releases/latest")
 +                    .url("https://api.github.com/repos/emanuelebonaventura/waenhancer-material/releases/latest")
                      .build()
  

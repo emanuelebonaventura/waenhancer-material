@@ -1,4 +1,4 @@
-From ebfd0b9b5886cbc3a1fdb5a0afa575e595710a8d Mon Sep 17 00:00:00 2001
+From 3d3c17ac8e612b87c31ba3e2b53e7d79fd1f9ddc Mon Sep 17 00:00:00 2001
 From: Insanity <emanuele.bonaventura@skylabs.it>
 Date: Mon, 28 Sep 2026 12:34:25 +0200
 Subject: [PATCH 1/2] feat(customization): Material (Google Messages) chat
@@ -20,7 +20,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  create mode 100644 app/src/main/java/com/wmods/wppenhacer/xposed/features/customization/MaterialChat.kt
 
 diff --git a/app/src/main/java/com/wmods/wppenhacer/xposed/core/FeatureRegistry.kt b/app/src/main/java/com/wmods/wppenhacer/xposed/core/FeatureRegistry.kt
-index a4d2b3b8..9e5333a5 100644
+index b5edfe74..505677da 100644
 --- a/app/src/main/java/com/wmods/wppenhacer/xposed/core/FeatureRegistry.kt
 +++ b/app/src/main/java/com/wmods/wppenhacer/xposed/core/FeatureRegistry.kt
 @@ -1,6 +1,7 @@
@@ -31,7 +31,7 @@ index a4d2b3b8..9e5333a5 100644
  import com.wmods.wppenhacer.xposed.features.customization.ContactVerify
  import com.wmods.wppenhacer.xposed.features.customization.CustomThemeV2
  import com.wmods.wppenhacer.xposed.features.customization.CustomTime
-@@ -83,6 +84,7 @@ internal object FeatureRegistry {
+@@ -89,6 +90,7 @@ internal object FeatureRegistry {
          CustomView::class.java,
          SeenTick::class.java,
          BubbleColors::class.java,
@@ -747,7 +747,7 @@ index 00000000..bb3d8aae
 +    }
 +}
 diff --git a/app/src/main/res/values-it/strings.xml b/app/src/main/res/values-it/strings.xml
-index b734624a..eb7c5ae7 100644
+index 87c45edd..b0a1575b 100644
 --- a/app/src/main/res/values-it/strings.xml
 +++ b/app/src/main/res/values-it/strings.xml
 @@ -35,6 +35,8 @@
@@ -760,7 +760,7 @@ index b734624a..eb7c5ae7 100644
      <string name="restart_whatsapp">Riavvia WhatsApp</string>
      <string name="conversation">Conversazione</string>
 diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
-index 9f6f5f94..ecdaee24 100644
+index 85825a75..6f47fdca 100644
 --- a/app/src/main/res/values/strings.xml
 +++ b/app/src/main/res/values/strings.xml
 @@ -37,6 +37,8 @@
@@ -773,7 +773,7 @@ index 9f6f5f94..ecdaee24 100644
      <string name="restart_whatsapp">Restart WhatsApp</string>
      <string name="conversation">Conversation Screen</string>
 diff --git a/app/src/main/res/xml/fragment_customization.xml b/app/src/main/res/xml/fragment_customization.xml
-index 0e388e57..8790f202 100644
+index 989fbc14..a93c0196 100644
 --- a/app/src/main/res/xml/fragment_customization.xml
 +++ b/app/src/main/res/xml/fragment_customization.xml
 @@ -20,6 +20,12 @@

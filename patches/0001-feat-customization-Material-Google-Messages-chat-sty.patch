@@ -1,4 +1,4 @@
-From 3d3c17ac8e612b87c31ba3e2b53e7d79fd1f9ddc Mon Sep 17 00:00:00 2001
+From 495f4ae3f35650dfbce60819cacfe73634aae222 Mon Sep 17 00:00:00 2001
 From: Insanity <emanuele.bonaventura@skylabs.it>
 Date: Mon, 28 Sep 2026 12:34:25 +0200
 Subject: [PATCH 1/2] feat(customization): Material (Google Messages) chat
@@ -40,17 +40,17 @@ index b5edfe74..505677da 100644
          ActivityController::class.java,
          CustomThemeV2::class.java,
 diff --git a/app/src/main/java/com/wmods/wppenhacer/xposed/features/customization/BubbleColors.kt b/app/src/main/java/com/wmods/wppenhacer/xposed/features/customization/BubbleColors.kt
-index 24731a76..b9abd936 100644
+index 77f42b40..5fcf40ef 100644
 --- a/app/src/main/java/com/wmods/wppenhacer/xposed/features/customization/BubbleColors.kt
 +++ b/app/src/main/java/com/wmods/wppenhacer/xposed/features/customization/BubbleColors.kt
-@@ -22,6 +22,7 @@ class BubbleColors(loader: ClassLoader, preferences: SharedPreferences) :
-         val bubbleColor = xprefs.getBoolean("bubble_color", false)
+@@ -23,6 +23,7 @@ class BubbleColors(loader: ClassLoader, preferences: SharedPreferences) :
  
-         if (!bubbleColor && properties.getProperty("bubble_colors") != "true") return
+         val monetEnabled = DesignUtils.shouldUseMonetColors(xprefs)
+         if (!bubbleColor && properties.getProperty("bubble_colors") != "true" && !monetEnabled) return
 +        if (MaterialChat.isEnabled(xprefs)) return
  
-         val bubbleLeftColor = if (bubbleColor) xprefs.getInt(
-             "bubble_left",
+         val manualColors = if (bubbleColor) BubbleColorSettings.Colors(
+             xprefs.getInt("bubble_left", 0), xprefs.getInt("bubble_right", 0)
 diff --git a/app/src/main/java/com/wmods/wppenhacer/xposed/features/customization/MaterialChat.kt b/app/src/main/java/com/wmods/wppenhacer/xposed/features/customization/MaterialChat.kt
 new file mode 100644
 index 00000000..bb3d8aae
@@ -747,7 +747,7 @@ index 00000000..bb3d8aae
 +    }
 +}
 diff --git a/app/src/main/res/values-it/strings.xml b/app/src/main/res/values-it/strings.xml
-index 87c45edd..b0a1575b 100644
+index 31c759a1..aa23ddaf 100644
 --- a/app/src/main/res/values-it/strings.xml
 +++ b/app/src/main/res/values-it/strings.xml
 @@ -35,6 +35,8 @@
@@ -760,7 +760,7 @@ index 87c45edd..b0a1575b 100644
      <string name="restart_whatsapp">Riavvia WhatsApp</string>
      <string name="conversation">Conversazione</string>
 diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
-index 85825a75..6f47fdca 100644
+index b5122f3a..0782e89a 100644
 --- a/app/src/main/res/values/strings.xml
 +++ b/app/src/main/res/values/strings.xml
 @@ -37,6 +37,8 @@
@@ -773,7 +773,7 @@ index 85825a75..6f47fdca 100644
      <string name="restart_whatsapp">Restart WhatsApp</string>
      <string name="conversation">Conversation Screen</string>
 diff --git a/app/src/main/res/xml/fragment_customization.xml b/app/src/main/res/xml/fragment_customization.xml
-index 989fbc14..a93c0196 100644
+index 7e855793..d6edefe3 100644
 --- a/app/src/main/res/xml/fragment_customization.xml
 +++ b/app/src/main/res/xml/fragment_customization.xml
 @@ -20,6 +20,12 @@

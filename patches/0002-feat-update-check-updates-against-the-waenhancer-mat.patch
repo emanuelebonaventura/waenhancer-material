@@ -1,4 +1,4 @@
-From b2254decb93f1886205978220ad05802c54f5418 Mon Sep 17 00:00:00 2001
+From aee31e81ef7d099c499f78379ab9422925bb6d1b Mon Sep 17 00:00:00 2001
 From: Insanity <emanuele.bonaventura@skylabs.it>
 Date: Mon, 28 Sep 2026 12:58:30 +0200
 Subject: [PATCH 2/2] feat(update): check updates against the
